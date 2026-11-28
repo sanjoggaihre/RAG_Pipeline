@@ -7,7 +7,7 @@ from data_loader import process_all_pdfs_in_directory
 from embedding import EmbeddingManager
 
 class VectorStore:
-    def __init__(self, collection_name: str = "pdf_documents", persist_directory: str = "../data/vector_store"):
+    def __init__(self, collection_name: str = "pdf_documents", persist_directory: str = "data/vector_store"):
 
         """
         Initialize the vector store with a specified collection name (pdf_documents) and persistence directory.

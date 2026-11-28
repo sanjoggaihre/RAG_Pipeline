@@ -31,7 +31,10 @@ class EmbeddingManager:
         Generate embeddings for a list of texts using the loaded model.
         Returns a numpy array of embeddings.
         '''
-        texts = [chunk.page_content for chunk in chunks]
+        texts = [
+            f"Paper: {chunk.metadata.get('paper_title', '')}\n\n{chunk.page_content}"
+            for chunk in chunks
+        ]
         embeddings = self.model.encode(texts, show_progress_bar=True, convert_to_numpy=True)
         print(f"Generated embeddings for {len(texts)} texts. Embedding shape: {embeddings.shape}")
         return embeddings

@@ -1,0 +1,199 @@
+PYTHON PROGRAMMING
+
+1. INTRODUCTION
+
+Python is a high-level, general-purpose programming language designed for readability and developer productivity. Created by Guido van Rossum, Python was first publicly released in 1991. It supports procedural, object-oriented, and functional programming. Python is dynamically typed, meaning that variables do not require explicit type declarations, although objects have definite types and optional type annotations are supported.
+
+Python is commonly used in web development, automation, data engineering, scientific computing, artificial intelligence, machine learning, software testing, and education. CPython, the reference implementation, normally compiles source code into bytecode and executes that bytecode using a virtual machine.
+
+2. SYNTAX AND VARIABLES
+
+Python uses indentation to define code blocks. Four spaces per indentation level is the conventional style. Variable names are case-sensitive, cannot begin with a digit, and cannot be reserved keywords. Comments begin with the # character.
+
+Example:
+    name = "Python"
+    version = 3
+    print(name, version)
+
+The assignment operator (=) binds a name to an object. The equality operator (==) compares values. The is operator compares object identity rather than value equality.
+
+3. DATA TYPES
+
+Python provides built-in numeric types including int, float, and complex. Integers have arbitrary precision subject to available memory. Floating-point values generally use binary double-precision representation and may have rounding errors. The bool type represents True and False. None represents the absence of a value.
+
+Strings (str) are immutable sequences of Unicode characters. Lists are mutable ordered sequences. Tuples are immutable ordered sequences, although they can contain mutable objects. Dictionaries store key-value pairs and preserve insertion order. Sets store unique hashable elements and do not guarantee an iteration order. A frozenset is an immutable set.
+
+Example:
+    numbers = [1, 2, 3]
+    coordinates = (10, 20)
+    student = {"name": "Alex", "score": 90}
+    unique_numbers = {1, 2, 3}
+
+The type() function returns an object's type. The isinstance() function checks whether an object belongs to a specified type or a subclass of that type.
+
+4. OPERATORS
+
+Arithmetic operators include addition (+), subtraction (-), multiplication (*), true division (/), floor division (//), remainder (%), and exponentiation (**). Comparison operators include ==, !=, <, >, <=, and >=. Logical operators are and, or, and not. Membership operators are in and not in. Bitwise operators include &, |, ^, ~, <<, and >>.
+
+True division produces a floating-point result for integer operands. Floor division rounds toward negative infinity. For example, 7 // 2 evaluates to 3, while -7 // 2 evaluates to -4.
+
+5. CONTROL FLOW
+
+Conditional statements use if, elif, and else to select code based on conditions. A for loop iterates over an iterable, while a while loop continues as long as its condition is true. The break statement exits the nearest loop. The continue statement skips the remainder of the current iteration. The pass statement performs no action and is useful as a placeholder.
+
+Example:
+    for number in range(5):
+        if number % 2 == 0:
+            print(number)
+
+The range(5) object represents integers from 0 through 4. The stop value is excluded. Python also supports structural pattern matching with match and case starting in Python 3.10.
+
+6. FUNCTIONS
+
+Functions are reusable blocks of code defined with def. They may accept parameters and return values using return. A function without an explicit return value returns None. Python supports positional arguments, keyword arguments, default parameters, variable-length positional arguments (*args), and variable-length keyword arguments (**kwargs).
+
+Example:
+    def add(a, b=0):
+        return a + b
+
+    result = add(5, 3)
+
+A lambda expression creates a small anonymous function containing a single expression. Functions are first-class objects, meaning they can be assigned to variables, passed as arguments, and returned from other functions. Mutable default arguments should generally be avoided because defaults are evaluated when the function is defined, not on each call.
+
+7. SCOPE AND NAMESPACES
+
+Python resolves ordinary names using the LEGB rule: local, enclosing, global, and built-in scopes. The global keyword allows assignment to a name in the module-level namespace. The nonlocal keyword allows assignment to a name in an enclosing function scope. A closure is a function that retains access to variables from its enclosing scope.
+
+8. STRINGS AND COLLECTIONS
+
+Python supports indexing and slicing. Indexing begins at zero, and negative indices count backward from the end. Slicing uses the syntax sequence[start:stop:step], with the stop index excluded.
+
+Common string methods include lower(), upper(), strip(), split(), replace(), and join(). Formatted string literals, also called f-strings, allow expressions to be embedded inside strings.
+
+Example:
+    name = "Alex"
+    score = 90
+    message = f"{name} scored {score} points."
+
+List methods include append(), extend(), insert(), remove(), pop(), and sort(). The sorted() function returns a new sorted list, whereas list.sort() modifies the original list. Dictionary methods include get(), keys(), values(), items(), and update(). Set operations include union, intersection, difference, and symmetric difference.
+
+List comprehensions provide a compact way to construct lists. Dictionary and set comprehensions are also supported.
+
+Example:
+    squares = [x ** 2 for x in range(10)]
+    even_numbers = [x for x in range(10) if x % 2 == 0]
+
+9. OBJECT-ORIENTED PROGRAMMING
+
+A class defines attributes and behavior for objects. An instance is an object created from a class. The __init__ method initializes an instance after creation, and self conventionally refers to the current instance.
+
+Example:
+    class Rectangle:
+        def __init__(self, width, height):
+            self.width = width
+            self.height = height
+
+        def area(self):
+            return self.width * self.height
+
+    rectangle = Rectangle(4, 5)
+    print(rectangle.area())
+
+Inheritance allows a subclass to reuse or extend behavior from a parent class. Encapsulation groups data and behavior together. Polymorphism allows different objects to support common operations. Python supports multiple inheritance and uses a method resolution order to determine where methods are found. The super() function delegates method lookup according to that order.
+
+Instance methods receive self, class methods receive cls and use the @classmethod decorator, and static methods use @staticmethod without receiving an implicit instance or class argument. Properties allow method-based access through attribute syntax. Dataclasses can generate common methods such as __init__ and __repr__ for data-oriented classes.
+
+10. EXCEPTIONS AND ERROR HANDLING
+
+Exceptions represent errors or other exceptional conditions during program execution. Common exception types include TypeError, ValueError, IndexError, KeyError, ZeroDivisionError, and FileNotFoundError. SyntaxError indicates invalid syntax detected during parsing.
+
+The try block contains operations that may fail. The except block handles selected exceptions. The else block runs when the try block completes without an exception. The finally block normally executes whether or not an exception occurs. The raise statement explicitly raises an exception.
+
+Example:
+    try:
+        number = int("abc")
+    except ValueError:
+        print("Invalid integer")
+
+11. FILE HANDLING
+
+The open() function opens files. Common modes include r for reading, w for writing and truncating, a for appending, and b for binary mode. The with statement uses a context manager to ensure that a file is closed when the block exits.
+
+Example:
+    with open("example.txt", "w", encoding="utf-8") as file:
+        file.write("Hello, Python!")
+
+    with open("example.txt", "r", encoding="utf-8") as file:
+        content = file.read()
+
+The pathlib module provides object-oriented filesystem paths. The csv module handles comma-separated data, and the json module converts between JSON and supported Python objects. Pickle supports Python object serialization but should never be used to load untrusted serialized data.
+
+12. MODULES, PACKAGES AND ENVIRONMENTS
+
+A module is a unit of Python code, often stored in a .py file. A package organizes related modules. The import statement makes module functionality available to a program. The standard library includes modules such as math, statistics, datetime, collections, itertools, functools, pathlib, and logging.
+
+The expression if __name__ == "__main__": identifies code executed when a module is run directly rather than imported normally. The Python Package Index (PyPI) distributes third-party packages. pip is a package installer, and venv creates isolated virtual environments. A requirements file can record dependencies, while pyproject.toml is commonly used for project configuration and build metadata.
+
+13. ITERATORS AND GENERATORS
+
+An iterable is an object that can provide an iterator. An iterator implements __iter__() and __next__() and raises StopIteration when exhausted. A generator function uses yield to produce values lazily while preserving its execution state between iterations. Generators can reduce memory use when processing large datasets.
+
+Example:
+    def count_up_to(limit):
+        for number in range(limit):
+            yield number
+
+14. DECORATORS AND CONTEXT MANAGERS
+
+A decorator wraps or transforms a function or class. Decorators are commonly used for logging, caching, validation, and registration. The @ syntax applies a decorator to a definition. The functools.wraps helper preserves useful metadata when wrapping a function.
+
+A context manager defines setup and cleanup behavior for a with statement. It can implement __enter__ and __exit__, or be created using contextlib.contextmanager. Context managers are useful for files, locks, and database connections.
+
+15. MEMORY MANAGEMENT AND COPYING
+
+Python names refer to objects. Assigning one list variable to another does not create an independent list. A shallow copy creates a new outer container but retains references to nested objects. A deep copy recursively copies nested objects where supported.
+
+CPython primarily uses reference counting together with a cyclic garbage collector. Other Python implementations may use different memory management techniques. The del statement removes a binding or container entry; it does not guarantee immediate object destruction in every implementation.
+
+16. CONCURRENCY AND PARALLELISM
+
+The threading module supports multiple threads within a process. The multiprocessing module supports separate processes. asyncio provides cooperative concurrency using coroutines, async def, and await. Threads and asynchronous programming are commonly useful for I/O-bound tasks. Multiple processes are often useful for CPU-bound Python workloads.
+
+In conventional GIL-enabled CPython builds, the Global Interpreter Lock limits simultaneous execution of Python bytecode by threads within one interpreter. Some native extensions release the lock during computation. Free-threaded CPython builds provide an alternative execution model, subject to version and dependency compatibility.
+
+17. TYPE HINTS, TESTING AND DEBUGGING
+
+Type hints document expected types and support static analysis. Python does not generally enforce type annotations at runtime. Tools such as mypy can check annotated code. The unittest module and the third-party pytest framework support automated testing. Unit tests check small components, while integration tests check interactions between components.
+
+The pdb module provides interactive debugging. Logging records program behavior at severity levels such as DEBUG, INFO, WARNING, ERROR, and CRITICAL. PEP 8 describes conventions for readable Python code. Meaningful names, small functions, docstrings, and tests improve maintainability.
+
+18. DATA SCIENCE AND MACHINE LEARNING
+
+NumPy provides multidimensional arrays and vectorized numerical operations. pandas supports tabular data through Series and DataFrame objects. Matplotlib supports plotting and visualization. SciPy provides scientific computing algorithms. Scikit-learn provides preprocessing, classification, regression, clustering, model selection, and evaluation tools.
+
+PyTorch and TensorFlow are frameworks for tensor computation, automatic differentiation, and neural network training. A typical supervised machine learning workflow includes data collection, preprocessing, train-validation-test splitting, model training, hyperparameter selection, and evaluation. Preprocessing parameters should be fitted on training data to avoid leakage from validation or test data.
+
+19. DATABASES AND WEB DEVELOPMENT
+
+Python can interact with relational databases through database drivers. The sqlite3 module provides access to SQLite databases. Parameterized SQL queries help prevent SQL injection by separating query structure from values. SQLAlchemy provides database access and object-relational mapping tools.
+
+Django is a web framework with integrated features such as an ORM, routing, and authentication. Flask is a lightweight web framework. FastAPI supports building HTTP APIs with type-based validation. HTTP clients such as requests and httpx can communicate with external services.
+
+20. ALGORITHMS AND PERFORMANCE
+
+Time complexity describes how running time grows with input size. Space complexity describes how memory requirements grow. List indexing is typically O(1), while searching an unsorted list is O(n). Dictionary and set lookup are typically O(1) on average under ordinary hashing assumptions. Sorting with Python's built-in sorting functions is O(n log n) in the worst case and can exploit existing ordered runs.
+
+Performance can be improved by choosing suitable algorithms and data structures, avoiding unnecessary allocations, using generators for streaming data, and applying vectorized numerical operations when appropriate. The timeit module measures small code snippets, and cProfile measures function-level execution costs.
+
+21. PYTHON IN RETRIEVAL-AUGMENTED GENERATION
+
+Retrieval-augmented generation (RAG) combines information retrieval with language model generation. A typical Python RAG application loads documents, cleans formatting, splits text into chunks, computes embeddings, stores those embeddings in a searchable index, retrieves relevant chunks for a user question, and supplies the retrieved context to a language model.
+
+Dense retrieval uses vector representations, often compared with cosine similarity. Sparse retrieval uses lexical signals, such as BM25. Hybrid retrieval combines dense and sparse approaches. Reranking can improve the ordering of retrieved passages. Retrieval quality can be evaluated with recall at k, precision at k, mean reciprocal rank, and normalized discounted cumulative gain. Answer quality can be evaluated separately for correctness, relevance, and faithfulness to retrieved evidence.
+
+22. FURTHER READING
+
+Official Python documentation: https://docs.python.org/3/
+Python tutorial: https://docs.python.org/3/tutorial/
+Python Package Index: https://pypi.org/
+PEP 8 style guide: https://peps.python.org/pep-0008/
